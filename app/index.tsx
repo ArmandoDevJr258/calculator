@@ -3,16 +3,14 @@ import { StyleSheet, View, Text, TouchableOpacity, TextInput } from 'react-nativ
 import React, { useState } from 'react';
 
 export default function HomeScreen() {
-   const [expression, setExpression] = useState<string>('');
+  const [expression, setExpression] = useState('');
 
-  const handlePress = (value: string): void => {
+ const handlePress = (value: string): void =>  {
     if (value === 'CE') {
       setExpression('');
     } else if (value === '=') {
       try {
         const formatted = expression.replace(/x/g, '*');
-        // Using eval is simple but unsafe; consider a math parser for production
-        // eslint-disable-next-line no-eval
         const result = eval(formatted);
         setExpression(result.toString());
       } catch {
@@ -26,26 +24,28 @@ export default function HomeScreen() {
   return (
     <View style={styles.app}>
       <View style={styles.Resultwrapper} />
-      <TextInput  style={styles.inputresults}
-  value={expression}
-  editable={false}
-  multiline={true}          // Allow multiple lines
-  scrollEnabled={true}      // Enable scrolling when content overflows
-  textAlignVertical="bottom"/>
+      <TextInput style={styles.inputresults} value={expression} editable={false} />
       <View style={styles.Btnwrap}>
-        {['CE', '%', '.', '+', '9', '8', '7', '-', '6', '5', '4', 'x', '3', '2', '1', '/'].map((item) => (
-          <TouchableOpacity key={item} style={styles.btn} onPress={() => handlePress(item)}>
-            <Text style={styles.text}>{item}</Text>
-          </TouchableOpacity>
-        ))}
 
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('CE')}><Text style={styles.text}>CE</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('%')}><Text style={styles.text}>%</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('.')}><Text style={styles.text}>.</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('+')}><Text style={styles.text}>+</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('9')}><Text style={styles.text}>9</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('8')}><Text style={styles.text}>8</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('7')}><Text style={styles.text}>7</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('-')}><Text style={styles.text}>-</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('6')}><Text style={styles.text}>6</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('5')}><Text style={styles.text}>5</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('4')}><Text style={styles.text}>4</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('x')}><Text style={styles.text}>x</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('3')}><Text style={styles.text}>3</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('2')}><Text style={styles.text}>2</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('1')}><Text style={styles.text}>1</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.btn} onPress={() => handlePress('/')}><Text style={styles.text}>/</Text></TouchableOpacity>
         <View style={styles.buttonRow}>
-          <TouchableOpacity style={styles.bbtn} onPress={() => handlePress('0')}>
-            <Text style={styles.text}>0</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.bbtn} onPress={() => handlePress('=')}>
-            <Text style={styles.text}>=</Text>
-          </TouchableOpacity>
+          <TouchableOpacity style={styles.bbtn} onPress={() => handlePress('0')}><Text style={styles.text}>0</Text></TouchableOpacity>
+          <TouchableOpacity style={styles.bbtn} onPress={() => handlePress('=')}><Text style={styles.text}>=</Text></TouchableOpacity>
         </View>
       </View>
     </View>
@@ -62,20 +62,16 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: 10,
   },
- inputresults: {
-  width: '100%',
-  height: 280,          // increase height so multiple lines can show
-  fontSize: 36,
-  color: 'white',
-  textAlign: 'right',
-  borderBottomWidth: 1,
-  borderBottomColor: '#ccc',
-  paddingHorizontal: 20,
-  paddingVertical: 10,
-  // add lineHeight to space lines if needed
-  lineHeight: 40,
-},
-
+  inputresults: {
+    width: '100%',
+    height: 80,
+    fontSize: 36,
+    color: 'white',
+    textAlign: 'right',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ccc',
+    padding:30
+  },
   Btnwrap: {
     width: '100%',
     backgroundColor: 'gray',
